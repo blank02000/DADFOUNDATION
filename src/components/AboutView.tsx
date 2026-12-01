@@ -65,7 +65,7 @@ export function AboutView({ setCurrentTab }: AboutViewProps) {
             <ShieldCheck className="w-5 h-5 text-[#129E36]" /> Radical Financial Honesty
           </h3>
           <p className="text-xs font-semibold text-slate-500 leading-relaxed">
-            As a public charity, we commit to audit clearances. Reach out to our team for our 80G documentation, compliance frameworks, and certified expenditure metrics.
+            As a public charity, we commit to audit clearances. Reach out to our team for our governance documentation, compliance frameworks, and certified expenditure metrics.
           </p>
         </div>
         <button 

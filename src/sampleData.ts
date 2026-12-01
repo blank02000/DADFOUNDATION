@@ -233,7 +233,7 @@ export const SAMPLE_EVENTS = [
     description: 'Providing comprehensive pediatric development screenings and maternal consultation.',
     date: '2026-06-25',
     time: '10:00 AM - 03:00 PM',
-    location: 'DAD Foundation Healthcare Wing, Mumbai',
+    location: 'Kasumpti, Shimla, Himachal Pradesh',
     category: 'Healthcare',
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCNHb__Uauk08UuUTI3Wbxu9oTcqiTKOFtUQZLJw0HiYRKS84Ujp3A2GwC1zU8FZHTw601UECtcqNEqJKnXlexj75dWZj5ajRUl1r9pqZZkjND3UEUGVRyXC94w5Y-_xGgBQKM0b4xuF05v43NWccwD3mcx6eCyaP0SLluKQEw75iSNXZNpUmomSwe4Q8wxqzkimXMIooYAPvtFbgXaFu_BtQCAKFKhYZ_ZqjpK6vShHPfcPEGt440T6WxAtJIIGo7v2OM79nFKmDfS',
     registrants: [],

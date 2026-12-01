@@ -23,8 +23,8 @@ export function PrivacyTermsView() {
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-xs flex flex-col gap-3">
           <div className="p-2.5 bg-[#1B7330]/10 text-[#1B7330] rounded-xl w-fit"><Key className="w-5 h-5" /></div>
-          <h4 className="text-sm font-extrabold text-[#0A2240]">Transaction Encryption</h4>
-          <p className="text-xs font-semibold text-slate-500 leading-relaxed">All payment logs utilize direct TLS 1.3 encryption bridges to Stripe and Razorpay.</p>
+          <h4 className="text-sm font-extrabold text-[#0A2240]">Direct Bank &amp; UPI Transfers</h4>
+          <p className="text-xs font-semibold text-slate-500 leading-relaxed">All contributions go directly to DAD Foundation's official Punjab National Bank account via your bank or UPI app.</p>
         </div>
         <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-xs flex flex-col gap-3">
           <div className="p-2.5 bg-[#1B7330]/10 text-[#1B7330] rounded-xl w-fit"><Fingerprint className="w-5 h-5" /></div>
@@ -44,7 +44,7 @@ export function PrivacyTermsView() {
         <div className="space-y-2">
           <h3 className="text-base font-extrabold text-[#0A2240]">1. Terms of Sponsorship</h3>
           <p>
-            By supporting our clinics with funding, you verify that all funds are rightfully sourced under statutory non-profit rules. No donation is refundable once a verified tax Receipt Number has been formulated by our 80G accounting API.
+            By supporting our clinics with funding, you verify that all funds are rightfully sourced under statutory non-profit rules. Donations are non-refundable once processed and acknowledged by our accounts team.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export function PrivacyTermsView() {
         <div className="space-y-2">
           <h3 className="text-base font-extrabold text-[#0A2240]">3. Regulatory Governing</h3>
           <p>
-            Operating indices, transparent transaction audits and resource allocations comply with standard non-profit charters. For queries regarding our transparent database structure, please write us at <strong>info@dadfoundation.org</strong>.
+            Operating indices, transparent transaction audits and resource allocations comply with standard non-profit charters. For queries regarding our operations or documentation, please write to us at <strong>dadfoundation.ngo@gmail.com</strong>.
           </p>
         </div>
 

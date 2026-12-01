@@ -232,7 +232,7 @@ export function ProgramsView({ setCurrentTab }: ProgramsViewProps) {
                 <ShieldCheck className="w-4 h-4 text-[#0066CC]" /> Quality &amp; Transparency Assurance
               </p>
               <p className="text-[11px] text-slate-500">
-                All procedures and rehabilitation treatments are overseen by certified medical specialists, therapists, and community health officers under DAD Foundation's verified 80G non-profit charter.
+                All procedures and rehabilitation treatments are overseen by certified medical specialists, therapists, and community health officers under DAD Foundation's non-profit charter.
               </p>
             </div>
 

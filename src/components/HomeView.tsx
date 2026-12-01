@@ -61,7 +61,7 @@ export function HomeView({ setCurrentTab }: HomeViewProps) {
           {/* Hero Left Content */}
           <div className="lg:col-span-6 space-y-6 text-left">
             <div className="inline-flex items-center gap-2 bg-[#129E36]/10 text-[#129E36] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#129E36]" /> 80G Certified Non-Profit Organization
+              <ShieldCheck className="w-3.5 h-3.5 text-[#129E36]" /> Registered Non-Profit Organization
             </div>
             
             <h1 className="text-3.5xl md:text-5xl lg:text-5.5xl font-extrabold tracking-tight leading-[1.12] text-[#0A2E5C]">

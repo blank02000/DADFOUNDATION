@@ -561,7 +561,7 @@ export function AdminDashboardView() {
                   required
                   value={evLoc}
                   onChange={(e) => setEvLoc(e.target.value)}
-                  placeholder="Center sector, Mumbai" 
+                  placeholder="Kasumpti, Shimla" 
                   className="w-full bg-slate-50 border border-slate-100 px-3 py-2 text-xs rounded-xl outline-none font-semibold text-[#0A2240] focus:border-[#1B7330]/50"
                 />
               </div>

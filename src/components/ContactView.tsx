@@ -11,7 +11,6 @@ export function ContactView() {
 
   const faqs = [
     { q: 'Is there any direct fee for surgical procedures under DAD Foundation?', a: 'No, every surgery, therapy diagnostics, orthotic alignment, and counseling segment is fully cost-free for families who satisfy critical threshold economic criteria.' },
-    { q: 'How is the Section 80G tax benefit applied to my sponsorships?', a: 'All successful donations generate a formal state-registered receipt file immediately containing the foundation’s unique 80G registration license. You can claim a 50% tax deduction on your contributions.' },
     { q: 'Where are the remote medical units deployed?', a: 'We serve multiple villages weekly across states. We publish current routes and calendars inside our camp schedules.' },
     { q: 'Can volunteers track their hours to obtain official credentials?', a: 'Yes! Registered volunteers can log task codes and hours. These are verified by senior administrators to release official certification papers.' }
   ];
@@ -41,10 +40,10 @@ export function ContactView() {
                 <MapPin className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Headquarters Location</h4>
+                <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Registered Address</h4>
                 <p className="text-xs font-semibold text-[#0A2240] leading-relaxed">
-                  DAD Foundation Healthcare Wing, <br />
-                  Dr. Sarah Corridor, Worli, Mumbai - 400018
+                  City Cottage, KH No 208, Kasumpti, <br />
+                  Shimla Urban(T), Shimla - 171009, Himachal Pradesh
                 </p>
               </div>
             </div>

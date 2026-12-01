@@ -8,18 +8,13 @@ import { db, handleFirestoreError, OperationType } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { LogoIcon } from './Logo';
 import { 
-  Heart, 
   MapPin, 
   Phone, 
   Mail, 
   Globe, 
   Send, 
   CheckCircle2, 
-  AlertCircle,
-  Facebook,
-  Instagram,
-  Youtube,
-  Linkedin
+  AlertCircle
 } from 'lucide-react';
 
 interface FooterProps {
@@ -30,6 +25,11 @@ export function Footer({ setCurrentTab }: FooterProps) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'err'>('idle');
   const [errMsg, setErrMsg] = useState('');
+
+  const handleNav = (tab: string) => {
+    setCurrentTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,8 +65,12 @@ export function Footer({ setCurrentTab }: FooterProps) {
         
         {/* Column 1: Brand details & Newsletter (Lg: col-span-4) */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="flex items-center gap-2.5">
-            <div className="p-0.5 bg-white/5 border border-white/10 rounded-full">
+          <button
+            type="button"
+            onClick={() => handleNav('home')}
+            className="flex items-center gap-2.5 text-left cursor-pointer group"
+          >
+            <div className="p-0.5 bg-white/5 border border-white/10 rounded-full group-hover:scale-105 transition-transform">
               <LogoIcon size={38} className="w-9.5 h-9.5" />
             </div>
             <div>
@@ -77,7 +81,7 @@ export function Footer({ setCurrentTab }: FooterProps) {
                 Care. Support. Empower.
               </span>
             </div>
-          </div>
+          </button>
           <p className="text-xs font-semibold text-slate-400 leading-relaxed">
             Empowering differently abled individuals of all ages to live healthy, independent and meaningful lives.
           </p>
@@ -90,6 +94,7 @@ export function Footer({ setCurrentTab }: FooterProps) {
                 <input
                   type="email"
                   required
+                  maxLength={128}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your Email Address"
@@ -125,22 +130,27 @@ export function Footer({ setCurrentTab }: FooterProps) {
           </h4>
           <ul className="space-y-2 text-xs font-bold">
             <li>
-              <button onClick={() => setCurrentTab('about')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
+              <button onClick={() => handleNav('home')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
+                Home
+              </button>
+            </li>
+            <li>
+              <button onClick={() => handleNav('about')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
                 About Us
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentTab('programs')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
+              <button onClick={() => handleNav('programs')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
                 Our Services
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentTab('volunteer')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
+              <button onClick={() => handleNav('volunteer')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
                 Get Involved
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentTab('contact')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
+              <button onClick={() => handleNav('contact')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
                 Contact Us
               </button>
             </li>
@@ -154,23 +164,23 @@ export function Footer({ setCurrentTab }: FooterProps) {
           </h4>
           <ul className="space-y-2 text-xs font-bold">
             <li>
-              <button onClick={() => setCurrentTab('volunteer')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
+              <button onClick={() => handleNav('volunteer')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
                 Volunteer
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentTab('donation')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
-                Donate
+              <button onClick={() => handleNav('donation')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
+                Donate Now
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentTab('volunteer')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
-                Corporate Partnership
+              <button onClick={() => handleNav('contact')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
+                Partner With Us
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentTab('volunteer')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
-                Fundraise
+              <button onClick={() => handleNav('privacy')} className="hover:text-[#129E36] transition-colors cursor-pointer text-slate-400">
+                Privacy &amp; Terms
               </button>
             </li>
           </ul>
@@ -184,7 +194,7 @@ export function Footer({ setCurrentTab }: FooterProps) {
           <ul className="space-y-3 text-xs font-semibold text-slate-400">
             <li className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#129E36] shrink-0 mt-0.5" />
-              <span>123 Hope Avenue, City, State - S60001</span>
+              <span className="leading-relaxed">City Cottage, KH No 208, Kasumpti, Shimla Urban(T), Shimla - 171009, Himachal Pradesh</span>
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-[#129E36] shrink-0" />
@@ -199,43 +209,19 @@ export function Footer({ setCurrentTab }: FooterProps) {
               <a href="https://www.dadfoundation.org.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">www.dadfoundation.org.in</a>
             </li>
           </ul>
-
-          <div className="h-px bg-slate-800 my-4" />
-
-          {/* Social icons + 80G badge */}
-          <div className="space-y-3">
-            <h5 className="text-[10px] font-bold uppercase tracking-widest text-white">Follow Us</h5>
-            <div className="flex gap-4">
-              <a href="#" className="p-2 bg-slate-900 hover:bg-[#129E36] text-slate-400 hover:text-white rounded-full transition-all">
-                <Facebook className="w-3.5 h-3.5" />
-              </a>
-              <a href="#" className="p-2 bg-slate-900 hover:bg-[#129E36] text-slate-400 hover:text-white rounded-full transition-all">
-                <Instagram className="w-3.5 h-3.5" />
-              </a>
-              <a href="#" className="p-2 bg-slate-900 hover:bg-[#129E36] text-slate-400 hover:text-white rounded-full transition-all">
-                <Youtube className="w-3.5 h-3.5" />
-              </a>
-              <a href="#" className="p-2 bg-slate-900 hover:bg-[#129E36] text-slate-400 hover:text-white rounded-full transition-all">
-                <Linkedin className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
-            <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800">
-              <p className="text-[10px] font-black uppercase tracking-widest text-[#9DDF8C] mb-1">
-                80G Certified
-              </p>
-              <p className="text-[11px] text-slate-500 font-bold leading-normal">
-                Your contribution is fully tax exempted under Section 80G rules.
-              </p>
-            </div>
-          </div>
-
         </div>
 
       </div>
 
-      <div className="border-t border-slate-900/60 py-6 px-6 text-center text-slate-500 text-xs font-semibold">
-        <p>&copy; 1994 - 2026 DAD Foundation. Vetted with Compassion.</p>
+      <div className="border-t border-slate-900/60 py-6 px-6 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-xs font-semibold">
+        <p>&copy; {new Date().getFullYear()} Differently Abled Development Foundation. All rights reserved.</p>
+        <button
+          type="button"
+          onClick={() => handleNav('privacy')}
+          className="hover:text-slate-300 transition-colors cursor-pointer"
+        >
+          Privacy Policy &amp; Terms
+        </button>
       </div>
     </footer>
   );
