@@ -50,7 +50,7 @@ export const SAMPLE_SERVICES = [
       'Mobility Assessment & Assistive Devices'
     ],
     details: 'Our clinical rehabilitation wing delivers evidence-based therapy and healthcare management. From individualized physical therapy sessions and assistive prosthetics to specialized medical checkups, we ensure comprehensive physical recovery.',
-    image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'child-development',
@@ -71,7 +71,7 @@ export const SAMPLE_SERVICES = [
       'Parent counselling and training'
     ],
     details: 'Dedicated pediatric interventions focusing on early milestone achievements, corrective skeletal & facial therapies (including cleft palate and clubfoot correction), cerebral palsy management, and compassionate parent guidance.',
-    image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'senior-care',
@@ -90,7 +90,7 @@ export const SAMPLE_SERVICES = [
       'Healthy ageing initiatives'
     ],
     details: 'Empowering senior citizens through dedicated geriatric support, post-fracture and post-stroke rehabilitation, assisted movement exercises, and warm community bonding programs.',
-    image: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'community-outreach',
@@ -121,7 +121,7 @@ export const TARGET_GROUPS = [
     emoji: '👶',
     subtitle: 'Early Intervention & Pediatric Care',
     description: 'Developmental screenings, cerebral palsy therapy, cleft & clubfoot care, and tailored early intervention.',
-    image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=600&q=80',
     color: 'bg-emerald-50 text-[#129E36] border-[#129E36]/20',
     tagColor: 'bg-[#129E36]/10 text-[#129E36]'
   },
@@ -151,7 +151,7 @@ export const TARGET_GROUPS = [
     emoji: '👴',
     subtitle: 'Geriatric Care & Healthy Ageing',
     description: 'Fracture rehabilitation, mobility enhancement, social engagement circles, and dignified elder healthcare.',
-    image: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80',
     color: 'bg-rose-50 text-[#0A2E5C] border-[#0A2E5C]/20',
     tagColor: 'bg-[#0A2E5C]/10 text-[#0A2E5C]'
   }
