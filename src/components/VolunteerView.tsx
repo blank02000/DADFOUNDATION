@@ -4,25 +4,13 @@
  */
 
 import React, { useState } from 'react';
-import { useFirebase } from './FirebaseProvider';
-import { db, handleFirestoreError, OperationType } from '../firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { VolunteerStatus } from '../types';
-import { Users, CheckCircle2, AlertTriangle, Send, Heart, Award, ShieldAlert } from 'lucide-react';
+import { Users, Heart, Award, Mail, Phone, Copy, Check } from 'lucide-react';
 
 export function VolunteerView() {
-  const { user, login } = useFirebase();
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  // Volunteer Fields
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [skills, setSkills] = useState('');
-  const [areas, setAreas] = useState('Medical Helper Camp');
-
-  // Request State
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'err'>('idle');
-  const [errMsg, setErrMsg] = useState('');
+  const volunteerEmail = 'dadfoundation.ngo@gmail.com';
+  const volunteerPhone = '+91 98333 21315';
 
   const opportunities = [
     { title: 'Therapeutic Helper', desc: 'Assist professional physical therapists during sensory and posture recovery workshops.', timeline: 'Saturdays, weekly' },
@@ -31,48 +19,10 @@ export function VolunteerView() {
     { title: 'Patient Admin Records', desc: 'Support basic clinical record tracking under strict zero-trust privacy compliance.', timeline: 'Weekdays' }
   ];
 
-  const handleApply = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!user) {
-      setStatus('err');
-      setErrMsg('Authentication required. Please sign in via Google to proceed.');
-      return;
-    }
-
-    if (!name.trim() || !email.trim() || !phone.trim() || !skills.trim()) {
-      setStatus('err');
-      setErrMsg('Please complete the Application Form correctly.');
-      return;
-    }
-
-    setStatus('loading');
-    const path = `volunteers`;
-    try {
-      await addDoc(collection(db, path), {
-        userId: user.uid,
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        skills: skills.trim(),
-        areasOfInterest: areas,
-        status: VolunteerStatus.PENDING,
-        hoursContributed: 0,
-        appliedAt: serverTimestamp()
-      });
-      setStatus('success');
-      setName('');
-      setSkills('');
-      setPhone('');
-    } catch (err) {
-      console.error(err);
-      setStatus('err');
-      setErrMsg('Failed to submit application. Vetting rules rejected payload.');
-      try {
-        handleFirestoreError(err, OperationType.CREATE, path);
-      } catch (logErr) {
-        // Handled
-      }
-    }
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(volunteerEmail);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2200);
   };
 
   return (
@@ -108,131 +58,70 @@ export function VolunteerView() {
           </div>
         </div>
 
-        {/* Application Form */}
+        {/* Volunteer Application via Email */}
         <div className="lg:col-span-6 bg-white border border-slate-150 rounded-[32px] p-8 shadow-xs space-y-6">
           <h2 className="text-lg font-extrabold text-[#0A2240] tracking-tight flex items-center gap-1.5 border-b border-slate-100 pb-3">
             <Award className="w-5 h-5 text-[#1B7330]" /> Submit Volunteer Vetting Application
           </h2>
 
-          {!user ? (
-            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 text-center space-y-4">
-              <ShieldAlert className="w-10 h-10 text-[#1B7330] mx-auto" />
-              <p className="text-xs font-semibold text-slate-500">
-                You must login securely with Google to register for volunteer options.
+          <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 text-center space-y-5">
+            <div className="w-12 h-12 rounded-2xl bg-[#1B7330]/10 text-[#1B7330] flex items-center justify-center mx-auto">
+              <Mail className="w-6 h-6" />
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="text-base font-extrabold text-[#0A2240]">
+                Apply Directly via Email
+              </h3>
+              <p className="text-xs font-semibold text-slate-500 leading-relaxed max-w-md mx-auto">
+                Interested in volunteering with DAD Foundation? Email us your full name, phone number, preferred role, and relevant skills or availability.
               </p>
-              <button 
-                onClick={login}
-                className="bg-[#1B7330] hover:bg-[#145A24] text-white px-6 py-2.5 rounded-full font-bold text-xs transition-colors cursor-pointer"
+            </div>
+
+            {/* Email Box with Copy */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white border border-slate-200 px-4 py-3 rounded-2xl">
+              <a
+                href={`mailto:${volunteerEmail}?subject=Volunteer%20Application%20-%20DAD%20Foundation`}
+                className="font-mono font-bold text-xs sm:text-sm text-[#0A2240] hover:text-[#1B7330] transition-colors break-all"
               >
-                Sign In With Google
+                {volunteerEmail}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-[#0A2240] px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer shrink-0"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#1B7330]" />
+                    <span>Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy Email</span>
+                  </>
+                )}
               </button>
             </div>
-          ) : (
-            <>
-              {status === 'success' && (
-                <div className="bg-[#1B7330]/10 text-[#1B7330] p-6 rounded-2xl border border-[#1B7330]/20 text-center space-y-3">
-                  <CheckCircle2 className="w-10 h-10 text-[#1B7330] mx-auto" />
-                  <p className="text-sm font-bold">Resilience Call Registered Successful!</p>
-                  <p className="text-xs text-slate-500">
-                    Your profile will be reviewed by Dr Jenkins &amp; Marcus Thorne. Check back soon for administrative approval!
-                  </p>
-                  <button 
-                    onClick={() => setStatus('idle')}
-                    className="mt-2 bg-[#0A2240] hover:bg-[#06162b] text-white py-2 px-4 rounded-xl text-xs font-bold cursor-pointer"
-                  >
-                    Submit Another Application
-                  </button>
-                </div>
-              )}
 
-              {status === 'err' && (
-                <div className="bg-rose-50 text-rose-800 p-4 rounded-2xl border border-rose-100 text-center space-y-2">
-                  <AlertTriangle className="w-6 h-6 text-rose-600 mx-auto" />
-                  <p className="text-xs font-bold">{errMsg}</p>
-                  <button onClick={() => setStatus('idle')} className="text-xs font-bold underline cursor-pointer">
-                    Try Again
-                  </button>
-                </div>
-              )}
-
-              {['idle', 'loading'].includes(status) && (
-                <form onSubmit={handleApply} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-slate-400">Your Full Name</label>
-                      <input 
-                        type="text" 
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="John Doe"
-                        className="w-full bg-slate-50 border border-slate-100 px-4 py-2.5 rounded-xl text-xs font-semibold outline-none focus:border-[#1B7330]/50"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-slate-400">Direct Email</label>
-                      <input 
-                        type="email" 
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="john@gmail.com"
-                        className="w-full bg-slate-50 border border-slate-100 px-4 py-2.5 rounded-xl text-xs font-semibold outline-none focus:border-[#1B7330]/50"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-slate-400">Mobile Contact</label>
-                      <input 
-                        type="tel" 
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 90000 00000"
-                        className="w-full bg-slate-50 border border-slate-100 px-4 py-2.5 rounded-xl text-xs font-semibold outline-none focus:border-[#1B7330]/50"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-slate-400">Preferred Segment</label>
-                      <select 
-                        value={areas}
-                        onChange={(e) => setAreas(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-100 px-3 py-2.5 rounded-xl text-[11px] font-semibold text-[#0A2240] outline-none"
-                      >
-                        <option value="Physical Therapy Clinic helper">Physical Therapy Clinic helper</option>
-                        <option value="Maternal Camp operations setup">Maternal Camp operations setup</option>
-                        <option value="Pediatric interaction aide">Pediatric interaction aide</option>
-                        <option value="Digital resource hub management">Digital resource hub management</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-slate-400">List Relevant Skills / Experience</label>
-                    <textarea 
-                      required
-                      value={skills}
-                      onChange={(e) => setSkills(e.target.value)}
-                      placeholder="Explain your medical backgrounds, computer qualifications, or general non-profit helper experiences..."
-                      rows={3}
-                      className="w-full bg-slate-50 border border-slate-100 px-4 py-2.5 rounded-xl text-xs font-semibold outline-none resize-none focus:border-[#1B7330]/50"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={status === 'loading'}
-                    className="w-full bg-[#1B7330] hover:bg-[#145A24] text-white py-3 rounded-full font-bold text-xs transition-transform flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 hover:scale-[1.01]"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    {status === 'loading' ? 'Submitting Form...' : 'Submit Application Details'}
-                  </button>
-                </form>
-              )}
-            </>
-          )}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+              <a
+                href={`mailto:${volunteerEmail}?subject=Volunteer%20Application%20-%20DAD%20Foundation&body=Full%20Name%3A%0APhone%20Number%3A%0APreferred%20Area%20of%20Volunteering%3A%0ASkills%20%2F%20Availability%3A`}
+                className="w-full sm:w-auto bg-[#1B7330] hover:bg-[#145A24] text-white px-6 py-3 rounded-full font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Send Email to Apply</span>
+              </a>
+              <a
+                href="tel:+919833321315"
+                className="w-full sm:w-auto bg-white hover:bg-slate-100 text-[#0A2240] border border-slate-200 px-5 py-3 rounded-full font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#1B7330]" />
+                <span>{volunteerPhone}</span>
+              </a>
+            </div>
+          </div>
         </div>
 
       </section>
