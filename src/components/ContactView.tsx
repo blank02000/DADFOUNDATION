@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Globe, ChevronDown } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, Linkedin, ChevronDown } from 'lucide-react';
 
 export function ContactView() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -92,6 +92,25 @@ export function ContactView() {
                     className="hover:text-[#1B7330] transition-colors"
                   >
                     www.dadfoundation.org.in
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="p-3 bg-slate-100 text-[#0A2240] rounded-xl shrink-0 border border-slate-200/50">
+                <Linkedin className="w-5 h-5 text-[#1B7330]" />
+              </div>
+              <div className="space-y-1">
+                <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">LinkedIn</h4>
+                <p className="text-xs font-semibold text-[#0A2240]">
+                  <a
+                    href="https://www.linkedin.com/company/dad-foundation-ngo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#1B7330] transition-colors break-all"
+                  >
+                    linkedin.com/company/dad-foundation-ngo
                   </a>
                 </p>
               </div>
