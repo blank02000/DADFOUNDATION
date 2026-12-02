@@ -208,10 +208,6 @@ export function Footer({ setCurrentTab }: FooterProps) {
               <Globe className="w-4 h-4 text-[#129E36] shrink-0" />
               <a href="https://www.dadfoundation.org.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">www.dadfoundation.org.in</a>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Linkedin className="w-4 h-4 text-[#129E36] shrink-0" />
-              <a href="https://www.linkedin.com/company/dad-foundation-ngo" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">linkedin.com/company/dad-foundation-ngo</a>
-            </li>
           </ul>
 
           <div className="pt-1 flex items-center gap-3">
